@@ -1,0 +1,14 @@
+services:
+  bird:
+    # Image from GitHub Container Registry
+    # You can replace :latest with a specific version tag, e.g., :2.17.1
+    image: ghcr.io/shmuto/bird-docker:latest
+    container_name: bird_container
+    restart: unless-stopped
+    # NET_ADMIN capability is required to run privileged network commands
+    # (e.g., creating VRFs) via 'docker exec -u root ...'
+    cap_add:
+      - NET_ADMIN
+    # If you need to map external configuration files:
+    # volumes:
+    #   - ./bird.conf:/usr/local/etc/bird.conf
